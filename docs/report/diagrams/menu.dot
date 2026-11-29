@@ -1,0 +1,16 @@
+digraph menu {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.15, ranksep=0.35, bgcolor="white", pad=0.2];
+  node  [fontname="Helvetica", fontsize=9, shape=box, style="rounded,filled", fillcolor="#f6f8fb", color="#8a99b8"];
+  edge  [color="#1f3a7a", arrowsize=0.5];
+  root [label="ALMS  (sign-in → role-based sidebar)", fillcolor="#1f3a7a", fontcolor=white, fontsize=11];
+  { node [fillcolor="#eef3fb", color="#1f3a7a", fontsize=10];
+    a [label="Overview"]; b [label="Circulation"]; c [label="Catalog"]; d [label="People"]; e [label="Insights"]; f [label="Administration\n(Admin only)"]; m [label="My Library\n(Student / Faculty)"]; }
+  root -> {a b c d e f m};
+  a1 [label="Dashboard"]; a -> a1;
+  b1 [label="Circulation Desk\nissue · return"]; b2 [label="Active Loans\nrenew · mark lost"]; b3 [label="Holds Queue"]; b -> b1 -> b2 -> b3 [style=invis]; b -> {b1};
+  c1 [label="OPAC Search"]; c2 [label="Manage Catalog\nbooks · copies · labels"]; c -> c1; c1 -> c2 [style=invis];
+  d1 [label="Members\nadd · edit · card"]; d -> d1;
+  e1 [label="Reports\n7 tabs · CSV · PDF"]; e2 [label="Notification\nGateway"]; e3 [label="Audit Log"]; e -> e1; e1 -> e2 -> e3 [style=invis];
+  f1 [label="Policies &\nSettings"]; f2 [label="Backup &\nRestore"]; f -> f1; f1 -> f2 [style=invis];
+  m1 [label="My Dashboard"]; m2 [label="Search Catalog"]; m3 [label="History & Fines"]; m4 [label="Pay Fines"]; m5 [label="Library Card"]; m -> m1; m1 -> m2 -> m3 -> m4 -> m5 [style=invis];
+}

@@ -1,0 +1,17 @@
+digraph context {
+  graph [rankdir=LR, fontname="Helvetica", nodesep=0.5, ranksep=1.6, bgcolor="white", pad=0.2];
+  node  [fontname="Helvetica", fontsize=11];
+  edge  [fontname="Helvetica", fontsize=9, color="#1f3a7a", fontcolor="#333333"];
+  member    [label="Student / Faculty\n(Patron)", shape=box, style="filled", fillcolor="#eef3fb", color="#1f3a7a"];
+  librarian [label="Librarian", shape=box, style="filled", fillcolor="#eef3fb", color="#1f3a7a"];
+  admin     [label="Administrator", shape=box, style="filled", fillcolor="#eef3fb", color="#1f3a7a"];
+  gateway   [label="Email / SMS\nGateway", shape=box, style="filled", fillcolor="#eef3fb", color="#1f3a7a"];
+  alms [label="0.0\nAutomated Library\nManagement System\n(ALMS)", shape=circle, style="filled", fillcolor="#1f3a7a", fontcolor="white", fontsize=12, width=2.2, fixedsize=true];
+  member -> alms   [label="Login, OPAC search,\nhold request, online payment"];
+  alms -> member   [label="Availability, due dates,\nfine balance, receipts"];
+  librarian -> alms [label="Member ID + barcode (issue/return),\nrenew, mark lost, cash payment"];
+  alms -> librarian [label="Eligibility panel, date slips,\nhold shelf, receipts"];
+  admin -> alms    [label="Catalog & member records,\npolicies, backup/restore"];
+  alms -> admin    [label="Reports, CSV/PDF exports,\naudit log"];
+  alms -> gateway  [label="Issue/return confirmations,\ndue reminders, overdue & hold notices"];
+}
