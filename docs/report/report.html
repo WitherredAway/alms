@@ -29,7 +29,7 @@
   tbody tr:nth-child(even) td { background: #fafbfd; }
   table.info th { background: var(--soft); color: var(--navy); width: 30%; border-bottom: 1px solid var(--line); }
   table.info td, table.info th { border: 1px solid var(--line); }
-  table.toc td { padding: 4px 8px; }
+  table.toc { font-size: 8.8pt; } table.toc td { padding: 2px 8px; line-height: 1.35; } table.toc th { padding: 4px 8px; }
   table.toc tr.ch td { background: var(--soft); font-weight: bold; }
   table.toc td:first-child { width: 14%; text-align: center; }
   .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
@@ -39,6 +39,15 @@
   figcaption { font-size: 8.8pt; color: #555; font-style: italic; margin-top: 4px; }
   .note { background: var(--soft); border: 1px solid var(--line); border-left: 4px solid var(--navy); padding: 8px 12px; margin: 8px 0 12px; font-size: 9.6pt; }
   .k { font-weight: bold; }
+  table.info td.blank { height: 28px; }
+  table.info th, table.info td { padding: 4px 8px; }
+  table.info td.students { padding: 4px 8px 8px; }
+  table.info td.students table { margin: 0; font-size: 9pt; }
+  table.info td.students th { background: none; color: #555; border: none; padding: 2px 4px; font-weight: normal; width: auto; }
+  table.info td.students th.n, table.info td.students td.n { width: 6%; }
+  table.info td.students td { border: none; background: none !important; height: 25px; padding: 0 4px; vertical-align: bottom; color: #555; }
+  table.info td.students td.line { border-bottom: 1px solid #999; }
+  table.info td.students td.line + td.line { border-left: 12px solid #fff; }
 </style>
 </head>
 <body>
@@ -49,12 +58,12 @@
 
 <table class="info">
   <tr><th>Project Title</th><td>Automated Library Management System (ALMS)</td></tr>
-  <tr><th>Institution / Department</th><td>[Institution Name] — Department of Computer Science &amp; Engineering</td></tr>
-  <tr><th>Submitted By</th><td>[Student Name(s) &amp; Roll Number(s)]</td></tr>
-  <tr><th>Project Guide</th><td>[Faculty Supervisor Name &amp; Designation]</td></tr>
+  <tr><th>Institution</th><td class="blank"></td></tr>
+  <tr><th>Department</th><td class="blank"></td></tr>
+  <tr><th>Submitted By</th><td class="students"><table><thead><tr><th class="n"></th><th>Student Name</th><th style="width:38%">Roll No. / ID</th></tr></thead><tbody><tr><td class="n">1.</td><td class="line"></td><td class="line"></td></tr><tr><td class="n">2.</td><td class="line"></td><td class="line"></td></tr><tr><td class="n">3.</td><td class="line"></td><td class="line"></td></tr><tr><td class="n">4.</td><td class="line"></td><td class="line"></td></tr><tr><td class="n">5.</td><td class="line"></td><td class="line"></td></tr></tbody></table></td></tr>
+  <tr><th>Project Guide</th><td class="blank"></td></tr>
   <tr><th>Technology Stack</th><td>Python 3 · Flask 3.1 · SQLite 3 · Jinja2 · Bootstrap 5 · Chart.js · bcrypt · waitress · Docker</td></tr>
-  <tr><th>Source Code</th><td><span class="mono">github.com/WitherredAway/alms</span></td></tr>
-</table>
+  </table>
 
 <h2>Table of Contents</h2>
 <table class="toc">
