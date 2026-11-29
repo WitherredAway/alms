@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project Report: Automated Library Management System</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm 20mm 17mm; }
+  :root { --navy: #1f3a7a; --line: #d5dbe6; --soft: #f4f7fb; }
+  * { box-sizing: border-box; }
+  body { font-family: Georgia, "Times New Roman", serif; font-size: 10.5pt; line-height: 1.55; color: #222; margin: 0; }
+  h1, h2, h3, h4, .eyebrow, th, .toc-ch { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .eyebrow { color: var(--navy); font-size: 9pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; border-top: 3px solid var(--navy); padding-top: 14px; margin: 0 0 6px; }
+  h1.title { font-size: 21pt; margin: 0 0 6px; color: #111; }
+  .subtitle { font-style: italic; color: #444; margin: 0 0 14px; padding-bottom: 14px; border-bottom: 2px solid var(--navy); }
+  h2 { color: var(--navy); font-size: 14pt; text-transform: uppercase; letter-spacing: .02em; border-bottom: 2px solid var(--navy); padding-bottom: 5px; margin: 26px 0 12px; break-after: avoid; }
+  h2.chapter { break-before: page; }
+  h3 { font-size: 11.5pt; margin: 18px 0 6px; color: #111; break-after: avoid; }
+  h4 { font-size: 10.5pt; margin: 12px 0 4px; color: #333; break-after: avoid; }
+  p { margin: 0 0 8px; text-align: justify; }
+  ul, ol { margin: 4px 0 10px; padding-left: 22px; }
+  li { margin-bottom: 4px; }
+  code, pre, .mono { font-family: "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 8.6pt; }
+  code { background: #eef1f6; padding: 0 3px; border-radius: 2px; }
+  pre { background: var(--soft); border-left: 4px solid var(--navy); padding: 9px 12px; white-space: pre-wrap; line-height: 1.4; margin: 6px 0 12px; break-inside: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 14px; font-size: 9.3pt; break-inside: auto; }
+  tr { break-inside: avoid; }
+  th { background: var(--navy); color: #fff; text-align: left; font-size: 8.8pt; padding: 6px 8px; }
+  td { border-bottom: 1px solid var(--line); padding: 5px 8px; vertical-align: top; }
+  tbody tr:nth-child(even) td { background: #fafbfd; }
+  table.info th { background: var(--soft); color: var(--navy); width: 30%; border-bottom: 1px solid var(--line); }
+  table.info td, table.info th { border: 1px solid var(--line); }
+  table.toc td { padding: 4px 8px; }
+  table.toc tr.ch td { background: var(--soft); font-weight: bold; }
+  table.toc td:first-child { width: 14%; text-align: center; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+  figure { margin: 10px 0 16px; text-align: center; break-inside: avoid; }
+  figure img { max-width: 100%; border: 1px solid var(--line); }
+  figure img.diagram { border: none; }
+  figcaption { font-size: 8.8pt; color: #555; font-style: italic; margin-top: 4px; }
+  .note { background: var(--soft); border: 1px solid var(--line); border-left: 4px solid var(--navy); padding: 8px 12px; margin: 8px 0 12px; font-size: 9.6pt; }
+  .k { font-weight: bold; }
+</style>
+</head>
+<body>
+
+<div class="eyebrow">Academic Software Engineering Project Report</div>
+<h1 class="title">Automated Library Management System (ALMS)</h1>
+<p class="subtitle">Analysis, Design, Relational Schema, Implementation and Testing of a Web-Based Institutional Library Information System built with Python, Flask and SQLite</p>
+
+<table class="info">
+  <tr><th>Project Title</th><td>Automated Library Management System (ALMS)</td></tr>
+  <tr><th>Institution / Department</th><td>[Institution Name] — Department of Computer Science &amp; Engineering</td></tr>
+  <tr><th>Submitted By</th><td>[Student Name(s) &amp; Roll Number(s)]</td></tr>
+  <tr><th>Project Guide</th><td>[Faculty Supervisor Name &amp; Designation]</td></tr>
+  <tr><th>Technology Stack</th><td>Python 3 · Flask 3.1 · SQLite 3 · Jinja2 · Bootstrap 5 · Chart.js · bcrypt · waitress · Docker</td></tr>
+  <tr><th>Source Code</th><td><span class="mono">github.com/WitherredAway/alms</span></td></tr>
+</table>
+
+<h2>Table of Contents</h2>
+<table class="toc">
+  <thead><tr><th>Section</th><th>Chapter &amp; Section Title</th></tr></thead>
+  <tbody>
+  <tr class="ch"><td>Chapter 1</td><td>Introduction and Overview</td></tr>
+  <tr><td>1.1 – 1.5</td><td>Introduction, Problem Definition, Problem Description, Scope &amp; Objectives, Overview</td></tr>
+  <tr class="ch"><td>Chapter 2</td><td>Requirement Analysis &amp; Feasibility Study</td></tr>
+  <tr><td>2.1 – 2.3</td><td>Constraints of Existing System, Requirements of Proposed System, Feasibility Study</td></tr>
+  <tr class="ch"><td>Chapter 3</td><td>System Analysis</td></tr>
+  <tr><td>3.1 – 3.6</td><td>Structured Analysis, Context Diagram, Level 0 &amp; Level 1 DFDs, Process Description, Data Dictionary</td></tr>
+  <tr class="ch"><td>Chapter 4</td><td>System Design</td></tr>
+  <tr><td>4.1 – 4.5</td><td>Introduction, Relational Database Tables, Database Description, Program &amp; Menu Description, User Interface</td></tr>
+  <tr class="ch"><td>Chapter 5</td><td>System Testing &amp; Implementation</td></tr>
+  <tr><td>5.1 – 5.4</td><td>Introduction, Testing Methodologies, Test Cases &amp; Results, Walkthrough of Core Logic</td></tr>
+  <tr class="ch"><td>Chapter 6</td><td>System Environment</td></tr>
+  <tr><td>6.1 – 6.6</td><td>System Configuration, Client-Server Architecture, RDBMS Concepts, Back-End &amp; Front-End Rationale, Security, Deployment</td></tr>
+  <tr class="ch"><td>Chapter 7</td><td>Conclusion</td></tr>
+  <tr><td>7.1 – 7.4</td><td>Conclusion, Benefits of the System, Limitations, Further Scope for Development</td></tr>
+  <tr class="ch"><td>Chapter 8</td><td>Appendix</td></tr>
+  <tr><td>8.1 – 8.3</td><td>Requirement Traceability, Demo Accounts &amp; Running the Project, Bibliography</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================ CHAPTER 1 ============================ -->
+<h2 class="chapter">Chapter 1: Introduction and Overview</h2>
+<h3>1.1 Introduction</h3>
+<h4>1.1.1 Information System</h4>
+<p>An information system collects, stores, processes and delivers the information an organisation needs to run its day-to-day operations. In an academic library this information is the catalogue of titles and physical copies, the register of members, the record of who has borrowed what and until when, the queue of reservations, and the money owed in late fines. When the right person gets this information at the right time, such as a librarian at the issue counter or a student checking availability, the library runs smoothly.</p>
+<h4>1.1.2 Complexities of the Existing System</h4>
+<p>Most college libraries that have not been computerised rely on accession registers, borrower cards and a daily issue ledger. As collections grow into thousands of copies and members into thousands of students, answering a simple question such as <i>"Is a copy of this book on the shelf?"</i> or <i>"Which students have overdue books?"</i> means searching through several paper registers. Fine calculation is done by hand, reservations are noted on slips of paper, and month-end reports take days to compile.</p>
+<h4>1.1.3 Role of the Computer in an Information System</h4>
+<p>A computer stores large volumes of structured data reliably, enforces rules consistently and answers queries in milliseconds. By combining a relational database with a browser-based interface, ALMS turns repetitive clerical work, such as checking eligibility, computing due dates, calculating fines, routing returned books to the next person in the reservation queue and sending notices, into actions that complete in a single scan of a barcode.</p>
+
+<h3>1.2 Problem Definition</h3>
+<p>The library needs a system that lets librarians catalogue titles and their physical copies, register students and faculty, issue and return books with a barcode scanner, enforce borrowing quotas and loan periods, manage a first-come-first-served reservation (hold) queue, compute and collect overdue fines, notify members by Email/SMS, and produce management reports. The system must protect personal data through role-based access, keep an audit trail of every important action, back itself up daily, and be simple enough to run on an ordinary laptop with no database server to install.</p>
+
+<h3>1.3 Problem Description</h3>
+<p>ALMS enforces the following library policies. All numeric values are stored in a <code>settings</code> table and can be changed by the Administrator without changing code.</p>
+<ul>
+  <li><span class="k">Student membership:</span> a student may hold up to <b>3</b> books at a time, each for a loan period of <b>14 days</b>.</li>
+  <li><span class="k">Faculty membership:</span> a faculty member may hold up to <b>5</b> books at a time, also for 14 days.</li>
+  <li><span class="k">Eligibility check:</span> a book cannot be issued if the member's account is inactive, has any unpaid fine, has any overdue book still out, or has reached the quota. The system shows the exact reasons.</li>
+  <li><span class="k">Overdue fines:</span> a late return is charged <b>₹5 per day</b> overdue. While a book is still out, the growing (accruing) amount is shown and already blocks further borrowing.</li>
+  <li><span class="k">Renewal:</span> a loan can be renewed <b>once</b> for another loan period, but only if it is not overdue and no other member is waiting for the title.</li>
+  <li><span class="k">Holds (reservations):</span> a member may reserve a title only when no copy is on the shelf. Holds form a FIFO queue. A returned copy is set aside for the first person in the queue, who then has <b>3 days</b> to collect it before it passes to the next person.</li>
+  <li><span class="k">Lost and damaged books:</span> a lost book is charged a replacement fee of <b>₹500</b> plus any overdue fine. A book returned damaged is withdrawn from circulation until repaired.</li>
+  <li><span class="k">Copy tracking:</span> each title (ISBN) can have many physical copies, each with a unique Code-128 barcode (e.g. <code>BC100041</code>) and a status: available, loaned, on hold, damaged, lost or discarded.</li>
+</ul>
+
+<h3>1.4 Scope and Objectives</h3>
+<h4>1.4.1 Scope of the Project</h4>
+<p>ALMS covers cataloguing, membership, circulation (issue, return, renew, lost), reservations, fines and payments, notifications, reporting, auditing, and administration (policies, backup and restore) for a single institutional library. It is used through a web browser by three kinds of users: <b>Students/Faculty</b>, <b>Librarians</b> and <b>Administrators</b>. It runs locally on a laptop, or on a server using Docker so it can be reached over a network.</p>
+<h4>1.4.2 The Computerised System Will Ensure</h4>
+<ol>
+  <li>Reliable storage and instant retrieval of title, copy, member and transaction records.</li>
+  <li>No arithmetic errors in due dates, overdue days or fine amounts.</li>
+  <li>Instant availability checks by title, author, ISBN or publisher.</li>
+  <li>Role-based access, so each user sees and can change only what their role allows.</li>
+  <li>A complete audit trail and daily automatic backups.</li>
+</ol>
+<h4>1.4.3 Objectives</h4>
+<ol>
+  <li>Design a normalised relational database for users, books, copies, loans, holds, fines, notifications, audit and settings.</li>
+  <li>Automate issue, return, renewal and hold allocation at a scanner-friendly circulation desk.</li>
+  <li>Provide an Online Public Access Catalogue (OPAC) with live search for all users.</li>
+  <li>Give members a self-service portal to view loans, renew, reserve, pay fines online and print a library card.</li>
+  <li>Generate reports with charts, CSV export and print-to-PDF.</li>
+  <li>Keep the system secure (bcrypt, CSRF protection, parameterised SQL) and easy to install (one command).</li>
+</ol>
+
+<h3>1.5 Overview</h3>
+<p>Chapter 2 examines the constraints of the manual system, the requirements of the proposed system and its feasibility. Chapter 3 presents the structured analysis: context diagram, Level 0 and Level 1 data flow diagrams, process descriptions and the data dictionary. Chapter 4 details the relational schema, the program modules, the menu hierarchy and the user interface. Chapter 5 describes the automated test suite and walks through the core transaction logic. Chapter 6 specifies the system environment and justifies the chosen tools. Chapters 7 and 8 conclude with benefits, limitations, future scope, a requirement traceability matrix and the bibliography.</p>
+
+<!-- ============================ CHAPTER 2 ============================ -->
+<h2 class="chapter">Chapter 2: Requirement Analysis &amp; Feasibility Study</h2>
+<h3>2.1 Constraints of the Existing System</h3>
+<ul>
+  <li><b>Slow look-ups:</b> to check availability, staff must cross-reference the accession register with the issue ledger.</li>
+  <li><b>Error-prone fines:</b> overdue days and amounts are counted by hand, which leads to disputes.</li>
+  <li><b>No fair reservation queue:</b> requests for popular books are noted informally, and returned copies are often re-shelved instead of going to the person who asked first.</li>
+  <li><b>No reminders:</b> members are not told when a book is about to fall due, so overdue rates are high.</li>
+  <li><b>Laborious reporting:</b> lists of defaulters, circulation statistics and stock audits require page-by-page inspection.</li>
+  <li><b>No accountability or backup:</b> there is no record of who changed what, and a damaged register cannot be recovered.</li>
+</ul>
+
+<h3>2.2 Requirements of the Proposed System</h3>
+<h4>2.2.1 The Proposed System</h4>
+<p>ALMS stores all records in one relational database and exposes them through role-specific web pages. A librarian scans a member card and a book barcode; the system checks eligibility, records the loan, updates the copy status, prints a date slip and sends Email/SMS confirmations in one step. Members check availability, reserve books, renew loans and pay fines themselves. Administrators manage policies, view reports and audit logs, and take or restore backups.</p>
+<h4>2.2.2 Functional Requirements</h4>
+<table>
+  <thead><tr><th style="width:11%">ID</th><th style="width:30%">Requirement</th><th>Description</th></tr></thead>
+  <tbody>
+  <tr><td>FR-01</td><td>Authentication &amp; RBAC</td><td>Sign in by member ID or email and password; Student/Faculty, Librarian and Admin roles with separate menus and server-side permission checks.</td></tr>
+  <tr><td>FR-02</td><td>Catalogue management</td><td>Add, edit and delete titles; add copies with auto-generated barcodes; change copy status; print spine labels.</td></tr>
+  <tr><td>FR-03</td><td>OPAC search</td><td>Live search across title, author, ISBN and publisher, with category filter and available-copy counts.</td></tr>
+  <tr><td>FR-04</td><td>Circulation</td><td>Scan-to-issue with a 14-day due date, check-in with condition inspection, renewal, and marking a book lost.</td></tr>
+  <tr><td>FR-05</td><td>Holds</td><td>FIFO reservation queue when no copy is available; returned copies go to the next member, who is notified.</td></tr>
+  <tr><td>FR-06</td><td>Fines</td><td>Automatic overdue fines, borrowing blocked until cleared, cash or online payment with receipts, staff waivers.</td></tr>
+  <tr><td>FR-07</td><td>Reports &amp; audit</td><td>Overview, active loans, overdue, circulation frequency, lost/damaged, fines and members-with-dues reports; CSV/PDF export; audit log.</td></tr>
+  </tbody>
+</table>
+<h4>2.2.3 Non-Functional Requirements</h4>
+<table>
+  <thead><tr><th style="width:11%">ID</th><th style="width:22%">Quality</th><th>How ALMS meets it</th></tr></thead>
+  <tbody>
+  <tr><td>NFR-01</td><td>Performance</td><td>Indexed columns (title, author, copies.book_id, loans(user_id, status)); searches return in milliseconds on the demo dataset.</td></tr>
+  <tr><td>NFR-02</td><td>Security</td><td>bcrypt password hashes, signed HttpOnly session cookies, CSRF tokens on every POST, parameterised SQL, auto-escaped templates.</td></tr>
+  <tr><td>NFR-03</td><td>Reliability</td><td>Automatic daily backup (7 kept) using SQLite's online backup API; validated restore with a safety snapshot.</td></tr>
+  <tr><td>NFR-04</td><td>Usability</td><td>Responsive Bootstrap 5 layout, labelled forms, skip link, barcode-scanner-friendly inputs, clear blocked-reason messages.</td></tr>
+  <tr><td>NFR-05</td><td>Portability</td><td>Pure Python with only 3 dependencies; all front-end libraries bundled so it runs offline; Docker image for servers.</td></tr>
+  </tbody>
+</table>
+<h4>2.2.4 Input and Output Requirements</h4>
+<table>
+  <thead><tr><th>System Inputs</th><th>System Outputs</th></tr></thead>
+  <tbody><tr><td>
+  <ol>
+    <li>Member ID / email and password</li>
+    <li>ISBN, title, author, publisher, year, category, shelf</li>
+    <li>Number of copies; copy status changes</li>
+    <li>Member code, name, email, phone, department, role</li>
+    <li>Member ID and copy barcode at the desk</li>
+    <li>Return condition (good / damaged)</li>
+    <li>Payment method and reference; waiver reason</li>
+    <li>Policy values (fine/day, loan days, quotas, lost fee)</li>
+  </ol></td><td>
+  <ol>
+    <li>Live OPAC results with available copies and holds</li>
+    <li>Member eligibility panel with blocked reasons</li>
+    <li>Printable issue date slip and hold receipt</li>
+    <li>Fine payment receipt (<code>RCPT-YYYYMMDD-NNNN</code>)</li>
+    <li>Email/SMS notifications (gateway outbox)</li>
+    <li>Dashboard KPIs and charts</li>
+    <li>Seven reports with CSV and PDF export</li>
+    <li>Audit log; barcode labels; member ID cards</li>
+  </ol></td></tr></tbody>
+</table>
+<h4>2.2.5 Hardware and Software Requirements</h4>
+<table>
+  <thead><tr><th style="width:28%">Component</th><th>Minimum / Recommended Specification</th></tr></thead>
+  <tbody>
+  <tr><td>Processor</td><td>Any 64-bit dual-core CPU (Intel Core i3 / AMD Ryzen 3 or better)</td></tr>
+  <tr><td>Memory</td><td>2 GB RAM minimum; 4 GB or more recommended</td></tr>
+  <tr><td>Storage</td><td>About 200 MB for the application, virtual environment and database, plus space for daily backups</td></tr>
+  <tr><td>Peripherals</td><td>Monitor, keyboard and mouse; optional USB/Bluetooth barcode scanner and printer for slips, receipts and labels</td></tr>
+  <tr><td>Operating System</td><td>Windows 10/11 with WSL 2 (Ubuntu), any modern Linux, or macOS; any Linux server with Docker for hosting</td></tr>
+  <tr><td>Runtime</td><td>Python 3.10 or newer (3.12 in the Docker image)</td></tr>
+  <tr><td>Back-End</td><td>SQLite 3 (built into Python), Flask 3.1, bcrypt 5.0, waitress 3.0</td></tr>
+  <tr><td>Front-End</td><td>Any modern browser (Chrome, Edge, Firefox); Bootstrap 5, Chart.js and JsBarcode are bundled</td></tr>
+  </tbody>
+</table>
+<h4>2.2.6 Training Requirements</h4>
+<p>Staff need only basic familiarity with a web browser. Every task is a labelled form or button; at the desk the librarian scans two barcodes and presses Enter. A demo dataset and one-click demo logins allow staff to practise safely, and the Administrator can reset the demo data at any time. A 30-minute orientation on the circulation desk, payments and reports is enough.</p>
+
+<h3>2.3 Feasibility Study</h3>
+<ul>
+  <li><span class="k">Economic feasibility:</span> all software used is free and open source (Python, Flask, SQLite, Bootstrap). The system runs on existing PCs or a low-cost cloud VM, and it removes the cost of printed registers and manual auditing.</li>
+  <li><span class="k">Technical feasibility:</span> SQLite comfortably handles hundreds of thousands of rows for a single library, and Flask with waitress serves many concurrent users on modest hardware. The technologies are well documented and widely taught.</li>
+  <li><span class="k">Operational feasibility:</span> the menus mirror familiar library work (Circulation Desk, Catalog, Members, Reports). Clear on-screen reasons for blocked issues reduce disputes at the counter.</li>
+  <li><span class="k">Schedule feasibility:</span> the modular design (one module per function) allowed the system to be built and tested incrementally, one module per commit.</li>
+  <li><span class="k">Legal feasibility:</span> all dependencies use permissive licences (BSD, MIT, Apache 2.0). Personal data is visible only to authorised staff and to the member concerned.</li>
+</ul>
+
+<!-- ============================ CHAPTER 3 ============================ -->
+<h2 class="chapter">Chapter 3: System Analysis</h2>
+<h3>3.1 Introduction to Structured Analysis</h3>
+<p>Structured analysis uses graphical models and tabular specifications to describe <i>what</i> a system must do, independently of how it is implemented. Its main tools are:</p>
+<ol>
+  <li><b>Context diagram:</b> shows the whole system as a single process and its interactions with external entities.</li>
+  <li><b>Data flow diagrams (DFDs):</b> decompose the system top-down into processes, data stores and data flows (Level 0, Level 1 …).</li>
+  <li><b>Process descriptions:</b> state the logic of each process in structured English.</li>
+  <li><b>Data dictionary:</b> defines every data element, its type, size and constraints.</li>
+</ol>
+
+<h3>3.2 Context Diagram</h3>
+<p>The context diagram places ALMS at the centre with four external entities: Students/Faculty (patrons), Librarians, Administrators, and the Email/SMS gateway that receives outgoing notices.</p>
+<figure><img class="diagram" src="diagrams/context.svg" style="width:100%"><figcaption>Figure 3.1 — Context diagram of ALMS</figcaption></figure>
+
+<h3>3.3 Level 0 Data Flow Diagram</h3>
+<p>At Level 0 the system is divided into five processes that read and write five data stores. Each data store corresponds to one or more tables in the database (Chapter 4).</p>
+<figure><img class="diagram" src="diagrams/dfd0.svg" style="width:100%"><figcaption>Figure 3.2 — Level 0 DFD</figcaption></figure>
+<table>
+  <thead><tr><th style="width:9%">Process</th><th style="width:19%">Name</th><th style="width:30%">Input Data Flows</th><th>Outputs &amp; Data Stores</th></tr></thead>
+  <tbody>
+  <tr><td>1.0</td><td>Authentication &amp; RBAC</td><td>Member ID / email, password</td><td>Signed session cookie; reads <code>users</code></td></tr>
+  <tr><td>2.0</td><td>Catalog &amp; OPAC Search</td><td>Search terms, filters; book and copy details from Admin/Librarian</td><td>Search results with availability; reads/writes <code>books</code>, <code>copies</code></td></tr>
+  <tr><td>3.0</td><td>Circulation &amp; Holds</td><td>Member ID, copy barcode, return condition, hold requests</td><td>Date slip, hold receipt; writes <code>loans</code>, <code>holds</code>, <code>copies</code>, <code>notifications</code></td></tr>
+  <tr><td>4.0</td><td>Fines &amp; Payments</td><td>Overdue days from 3.0; cash/online payments; waivers</td><td>Receipts; writes <code>fines</code>, <code>notifications</code></td></tr>
+  <tr><td>5.0</td><td>Reports, Audit &amp; Admin</td><td>Report type, date range; policy values; backup files</td><td>Reports, CSV/PDF; writes <code>settings</code>, <code>audit_log</code>; reads all stores</td></tr>
+  </tbody>
+</table>
+
+<h3>3.4 Level 1 Data Flow Diagram (Process 3.0 Circulation)</h3>
+<p>Circulation is the heart of the system, so it is decomposed further. Sub-processes 3.1 and 3.2 form the issue path; 3.3, 3.4 and 3.5 form the return path.</p>
+<figure><img class="diagram" src="diagrams/dfd1.svg" style="width:88%"><figcaption>Figure 3.3 — Level 1 DFD for Process 3.0 (Circulation)</figcaption></figure>
+<ul>
+  <li><b>3.1 Verify member &amp; quota:</b> loads the member, their active loans, unpaid fines and accruing overdue fines, and compares the loan count with the role's quota. Returns <i>eligible</i> or a list of reasons.</li>
+  <li><b>3.2 Issue &amp; commit loan:</b> checks the copy is available (or on the hold shelf for this member), inserts a loan with <code>due_date = today + 14</code>, sets the copy to <code>loaned</code>, fulfils the member's hold, and sends notifications.</li>
+  <li><b>3.3 Process return &amp; inspection:</b> closes the active loan for the scanned barcode and records the condition.</li>
+  <li><b>3.4 Compute overdue fine:</b> <code>fine = overdue_days × fine_per_day</code>; inserts an unpaid fine if it is above zero.</li>
+  <li><b>3.5 Route copy to hold queue:</b> a good copy goes to the first waiting hold (status <code>ready</code>, 3-day pickup window) or back to <code>available</code>; a damaged copy is withdrawn.</li>
+</ul>
+
+<h3>3.5 Process Description</h3>
+<p><b>Process 1 — Authentication:</b> look up the user by member code or email; if the account is active and <code>bcrypt.checkpw</code> succeeds, store the user ID in the signed session and redirect to the role's home page; otherwise show an error.</p>
+<p><b>Process 2 — Catalogue &amp; Search:</b> validate the ISBN (10 or 13 digits, unique), save the title, and create the requested number of copies with sequential barcodes. Search runs one SQL query with <code>LIKE</code> on title, author, ISBN and publisher, grouped to count available copies and waiting holds.</p>
+<p><b>Process 3 — Circulation:</b> as described in Section 3.4. Renewal is refused if the loan is overdue, already renewed the maximum number of times, or the title has a waiting hold. Marking a book lost charges the replacement fee plus any overdue fine.</p>
+<p><b>Process 4 — Fines &amp; Payments:</b> list unpaid fines; on payment (cash at the desk or UPI/card on the member portal) mark them paid, generate a receipt number and notify the member. Staff may waive a fine with a reason, which is audited.</p>
+<p><b>Process 5 — Reports, Audit &amp; Admin:</b> run one SQL query per report tab and render it as a table, chart, CSV file or printable page. A once-per-day <i>sweep</i> expires uncollected holds, sends due-soon and overdue notices, and takes the automatic backup.</p>
+
+<h3>3.6 Data Dictionary</h3>
+<table>
+  <thead><tr><th style="width:5%">Sl.</th><th style="width:20%">Data Element</th><th style="width:12%">Type</th><th>Description &amp; Constraints</th></tr></thead>
+  <tbody>
+  <tr><td>1</td><td>member_code</td><td>TEXT</td><td>Unique login ID printed on the library card (e.g. STU001, LIB001, ADM001)</td></tr>
+  <tr><td>2</td><td>role</td><td>TEXT</td><td>One of student, faculty, librarian, admin (CHECK constraint)</td></tr>
+  <tr><td>3</td><td>password_hash</td><td>TEXT</td><td>bcrypt hash with per-password salt; the plain password is never stored</td></tr>
+  <tr><td>4</td><td>active</td><td>INTEGER</td><td>1 = active membership, 0 = deactivated (cannot sign in or borrow)</td></tr>
+  <tr><td>5</td><td>isbn</td><td>TEXT</td><td>Unique 10- or 13-digit International Standard Book Number</td></tr>
+  <tr><td>6</td><td>title / author</td><td>TEXT</td><td>Bibliographic title and author; NOT NULL; indexed for search</td></tr>
+  <tr><td>7</td><td>category / shelf</td><td>TEXT</td><td>Subject classification and physical shelf location</td></tr>
+  <tr><td>8</td><td>barcode</td><td>TEXT</td><td>Unique per physical copy, Code-128 (BC100001, BC100002 …)</td></tr>
+  <tr><td>9</td><td>copies.status</td><td>TEXT</td><td>available, loaned, on_hold, damaged, lost, discarded</td></tr>
+  <tr><td>10</td><td>issue_date / due_date</td><td>TEXT (ISO date)</td><td>YYYY-MM-DD; due_date = issue_date + loan_days</td></tr>
+  <tr><td>11</td><td>return_date</td><td>TEXT (ISO date)</td><td>NULL while the loan is active</td></tr>
+  <tr><td>12</td><td>renewals</td><td>INTEGER</td><td>Number of times the loan was renewed; ≤ max_renewals</td></tr>
+  <tr><td>13</td><td>loans.status</td><td>TEXT</td><td>active, returned, lost</td></tr>
+  <tr><td>14</td><td>holds.status</td><td>TEXT</td><td>waiting, ready, fulfilled, cancelled, expired</td></tr>
+  <tr><td>15</td><td>placed_at</td><td>TEXT (timestamp)</td><td>Time the hold was placed; defines FIFO queue order</td></tr>
+  <tr><td>16</td><td>expires_at</td><td>TEXT (ISO date)</td><td>Last day to collect a ready hold (ready_at + hold_pickup_days)</td></tr>
+  <tr><td>17</td><td>amount</td><td>REAL</td><td>Fine amount in rupees (overdue days × rate, or lost fee + overdue)</td></tr>
+  <tr><td>18</td><td>fines.status</td><td>TEXT</td><td>unpaid, paid, waived</td></tr>
+  <tr><td>19</td><td>method / receipt_no</td><td>TEXT</td><td>Payment method (cash, UPI, card, waiver) and receipt RCPT-YYYYMMDD-NNNN</td></tr>
+  <tr><td>20</td><td>channel</td><td>TEXT</td><td>Notification channel: email, sms, app</td></tr>
+  <tr><td>21</td><td>ref</td><td>TEXT</td><td>De-duplication key, e.g. overdue:&lt;loan_id&gt;:&lt;week&gt;, so a notice is never sent twice</td></tr>
+  <tr><td>22</td><td>action / details</td><td>TEXT</td><td>Audit event name (ISSUE, RETURN, FINE_PAID …) and human-readable details</td></tr>
+  <tr><td>23</td><td>key / value</td><td>TEXT</td><td>Policy settings, e.g. fine_per_day = 5, loan_days = 14, quota_student = 3</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================ CHAPTER 4 ============================ -->
+<h2 class="chapter">Chapter 4: System Design</h2>
+<h3>4.1 Introduction</h3>
+<p>System design turns the logical model of Chapter 3 into a concrete database schema, program modules and screens. The key design decisions are:</p>
+<ul>
+  <li><b>Title vs. copy:</b> a <code>books</code> row describes a title (ISBN); each physical item is a <code>copies</code> row with its own barcode and status.</li>
+  <li><b>Derived counts:</b> "copies available" is always computed with <code>COUNT(*) … WHERE status = 'available'</code>, never stored, so it cannot get out of sync.</li>
+  <li><b>Configurable policy:</b> loan period, fine rate, quotas and fees live in a key/value <code>settings</code> table.</li>
+  <li><b>Layered code:</b> views (HTTP) → services (business rules) → database, so the same rule serves both the desk and the member portal and can be unit-tested.</li>
+</ul>
+<figure><img class="diagram" src="diagrams/er.svg" style="width:100%"><figcaption>Figure 4.1 — Entity-relationship diagram (crow's foot marks the "many" side)</figcaption></figure>
+
+<h3>4.2 Relational Database Tables</h3>
+<p>The schema is created by <code>init_schema()</code> in <code>alms/db.py</code> using <code>CREATE TABLE IF NOT EXISTS</code>, with foreign keys enforced through <code>PRAGMA foreign_keys = ON</code>.</p>
+<h4>Table 1: users</h4>
+<table><thead><tr><th style="width:6%">Sl.</th><th style="width:24%">Field</th><th style="width:15%">Type</th><th>Constraint</th></tr></thead><tbody>
+<tr><td>1</td><td>id</td><td>INTEGER</td><td>PRIMARY KEY</td></tr>
+<tr><td>2</td><td>member_code</td><td>TEXT</td><td>UNIQUE NOT NULL</td></tr>
+<tr><td>3</td><td>name</td><td>TEXT</td><td>NOT NULL</td></tr>
+<tr><td>4</td><td>email, phone, department</td><td>TEXT</td><td>—</td></tr>
+<tr><td>5</td><td>role</td><td>TEXT</td><td>NOT NULL, CHECK (student, faculty, librarian, admin)</td></tr>
+<tr><td>6</td><td>password_hash</td><td>TEXT</td><td>NOT NULL</td></tr>
+<tr><td>7</td><td>active</td><td>INTEGER</td><td>NOT NULL DEFAULT 1</td></tr>
+<tr><td>8</td><td>created_at</td><td>TEXT</td><td>NOT NULL</td></tr>
+</tbody></table>
+<h4>Table 2: books</h4>
+<table><thead><tr><th style="width:6%">Sl.</th><th style="width:24%">Field</th><th style="width:15%">Type</th><th>Constraint</th></tr></thead><tbody>
+<tr><td>1</td><td>id</td><td>INTEGER</td><td>PRIMARY KEY</td></tr>
+<tr><td>2</td><td>isbn</td><td>TEXT</td><td>UNIQUE NOT NULL</td></tr>
+<tr><td>3</td><td>title</td><td>TEXT</td><td>NOT NULL, INDEX idx_books_title</td></tr>
+<tr><td>4</td><td>author</td><td>TEXT</td><td>NOT NULL, INDEX idx_books_author</td></tr>
+<tr><td>5</td><td>publisher, category, shelf</td><td>TEXT</td><td>—</td></tr>
+<tr><td>6</td><td>year</td><td>INTEGER</td><td>—</td></tr>
+<tr><td>7</td><td>created_at</td><td>TEXT</td><td>NOT NULL</td></tr>
+</tbody></table>
+<h4>Table 3: copies</h4>
+<table><thead><tr><th style="width:6%">Sl.</th><th style="width:24%">Field</th><th style="width:15%">Type</th><th>Constraint</th></tr></thead><tbody>
+<tr><td>1</td><td>id</td><td>INTEGER</td><td>PRIMARY KEY</td></tr>
+<tr><td>2</td><td>book_id</td><td>INTEGER</td><td>NOT NULL, FOREIGN KEY → books(id) ON DELETE CASCADE, INDEX</td></tr>
+<tr><td>3</td><td>barcode</td><td>TEXT</td><td>UNIQUE NOT NULL</td></tr>
+<tr><td>4</td><td>status</td><td>TEXT</td><td>NOT NULL DEFAULT 'available', CHECK (6 values)</td></tr>
+<tr><td>5</td><td>added_at</td><td>TEXT</td><td>NOT NULL</td></tr>
+</tbody></table>
+<h4>Table 4: loans</h4>
+<table><thead><tr><th style="width:6%">Sl.</th><th style="width:24%">Field</th><th style="width:15%">Type</th><th>Constraint</th></tr></thead><tbody>
+<tr><td>1</td><td>id</td><td>INTEGER</td><td>PRIMARY KEY</td></tr>
+<tr><td>2</td><td>copy_id</td><td>INTEGER</td><td>NOT NULL, FOREIGN KEY → copies(id)</td></tr>
+<tr><td>3</td><td>user_id</td><td>INTEGER</td><td>NOT NULL, FOREIGN KEY → users(id)</td></tr>
+<tr><td>4</td><td>issued_by</td><td>INTEGER</td><td>FOREIGN KEY → users(id) (staff member)</td></tr>
+<tr><td>5</td><td>issue_date, due_date</td><td>TEXT</td><td>NOT NULL</td></tr>
+<tr><td>6</td><td>return_date</td><td>TEXT</td><td>NULLABLE</td></tr>
+<tr><td>7</td><td>renewals</td><td>INTEGER</td><td>NOT NULL DEFAULT 0</td></tr>
+<tr><td>8</td><td>status</td><td>TEXT</td><td>NOT NULL DEFAULT 'active', CHECK (active, returned, lost)</td></tr>
+</tbody></table>
+<h4>Table 5: holds</h4>
+<table><thead><tr><th style="width:6%">Sl.</th><th style="width:24%">Field</th><th style="width:15%">Type</th><th>Constraint</th></tr></thead><tbody>
+<tr><td>1</td><td>id</td><td>INTEGER</td><td>PRIMARY KEY</td></tr>
+<tr><td>2</td><td>book_id</td><td>INTEGER</td><td>NOT NULL, FOREIGN KEY → books(id) ON DELETE CASCADE</td></tr>
+<tr><td>3</td><td>user_id</td><td>INTEGER</td><td>NOT NULL, FOREIGN KEY → users(id)</td></tr>
+<tr><td>4</td><td>placed_at</td><td>TEXT</td><td>NOT NULL</td></tr>
+<tr><td>5</td><td>status</td><td>TEXT</td><td>NOT NULL DEFAULT 'waiting', CHECK (5 values)</td></tr>
+<tr><td>6</td><td>copy_id</td><td>INTEGER</td><td>FOREIGN KEY → copies(id) (set when ready)</td></tr>
+<tr><td>7</td><td>ready_at, expires_at</td><td>TEXT</td><td>NULLABLE</td></tr>
+</tbody></table>
+<h4>Table 6: fines</h4>
+<table><thead><tr><th style="width:6%">Sl.</th><th style="width:24%">Field</th><th style="width:15%">Type</th><th>Constraint</th></tr></thead><tbody>
+<tr><td>1</td><td>id</td><td>INTEGER</td><td>PRIMARY KEY</td></tr>
+<tr><td>2</td><td>user_id</td><td>INTEGER</td><td>NOT NULL, FOREIGN KEY → users(id)</td></tr>
+<tr><td>3</td><td>loan_id</td><td>INTEGER</td><td>FOREIGN KEY → loans(id)</td></tr>
+<tr><td>4</td><td>amount</td><td>REAL</td><td>NOT NULL</td></tr>
+<tr><td>5</td><td>reason, created_at</td><td>TEXT</td><td>NOT NULL</td></tr>
+<tr><td>6</td><td>status</td><td>TEXT</td><td>NOT NULL DEFAULT 'unpaid', CHECK (unpaid, paid, waived)</td></tr>
+<tr><td>7</td><td>paid_at, method, receipt_no</td><td>TEXT</td><td>NULLABLE</td></tr>
+<tr><td>8</td><td>handled_by</td><td>INTEGER</td><td>FOREIGN KEY → users(id)</td></tr>
+</tbody></table>
+<h4>Tables 7–9: notifications, audit_log, settings</h4>
+<table><thead><tr><th style="width:16%">Table</th><th style="width:24%">Field</th><th style="width:15%">Type</th><th>Constraint</th></tr></thead><tbody>
+<tr><td>notifications</td><td>id</td><td>INTEGER</td><td>PRIMARY KEY</td></tr>
+<tr><td>notifications</td><td>user_id</td><td>INTEGER</td><td>NOT NULL, FOREIGN KEY → users(id)</td></tr>
+<tr><td>notifications</td><td>channel</td><td>TEXT</td><td>NOT NULL, CHECK (email, sms, app)</td></tr>
+<tr><td>notifications</td><td>subject, body, created_at</td><td>TEXT</td><td>NOT NULL</td></tr>
+<tr><td>notifications</td><td>ref; is_read</td><td>TEXT; INTEGER</td><td>INDEX on ref; is_read DEFAULT 0</td></tr>
+<tr><td>audit_log</td><td>id; ts; action</td><td>INTEGER; TEXT; TEXT</td><td>PRIMARY KEY; NOT NULL; NOT NULL</td></tr>
+<tr><td>audit_log</td><td>actor_id; details</td><td>INTEGER; TEXT</td><td>FOREIGN KEY → users(id); —</td></tr>
+<tr><td>settings</td><td>key; value</td><td>TEXT; TEXT</td><td>PRIMARY KEY; NOT NULL</td></tr>
+</tbody></table>
+
+<h3>4.3 Relational Database Description</h3>
+<ul>
+  <li><b>users:</b> every person who can sign in. The <code>role</code> column drives both the menu shown and the permission checks.</li>
+  <li><b>books / copies:</b> the catalogue. Separating titles from copies is what makes per-copy barcodes, statuses and accurate availability possible.</li>
+  <li><b>loans:</b> one row per checkout, linking a copy to a member, with due date, renewals and the staff member who issued it.</li>
+  <li><b>holds:</b> the reservation queue per title; when a copy is set aside the hold records which copy and until when.</li>
+  <li><b>fines:</b> money owed per member, optionally linked to the loan that caused it, with payment details and receipt number.</li>
+  <li><b>notifications:</b> the simulated Email/SMS gateway outbox. Swapping it for a real SMTP/SMS API only requires changing <code>notify()</code>.</li>
+  <li><b>audit_log:</b> who did what and when (ISSUE, RETURN, RENEW, LOST, HOLD, FINE_PAID, FINE_WAIVED, settings changes, backups).</li>
+  <li><b>settings:</b> policy values plus the simulated-date offset used for demonstrations.</li>
+</ul>
+<p>The schema is in third normal form: every non-key attribute depends only on its table's key. Member and book details are never repeated in transaction tables; they are joined when needed.</p>
+
+<h3>4.4 Program Description</h3>
+<h4>4.4.1 Module Structure</h4>
+<table>
+  <thead><tr><th style="width:27%">File / Module</th><th>Responsibility</th></tr></thead>
+  <tbody>
+  <tr><td><code>alms/__init__.py</code></td><td><code>create_app()</code>: configuration, secret key, schema creation, demo seeding, blueprint registration, <code>before_request</code> hooks</td></tr>
+  <tr><td><code>alms/db.py</code></td><td>SQL schema, connection per request, settings helpers, <code>today()</code> (simulated date)</td></tr>
+  <tr><td><code>alms/services.py</code></td><td>All business rules: <code>member_status</code>, <code>issue_book</code>, <code>return_book</code>, <code>renew_loan</code>, <code>mark_lost</code>, <code>place_hold</code>, <code>pay_fines</code>, <code>waive_fine</code>, <code>notify</code>, <code>audit</code>, <code>daily_sweep</code></td></tr>
+  <tr><td><code>alms/auth.py</code></td><td>Login/logout/profile, bcrypt hashing, <code>roles_required</code> decorators, CSRF tokens</td></tr>
+  <tr><td><code>alms/backup.py</code></td><td>Automatic daily backup, manual backup download, validated restore</td></tr>
+  <tr><td><code>alms/seed.py</code></td><td>Demo dataset: 60 titles, about 156 copies, 17 users, loans, fines and holds placed relative to today</td></tr>
+  <tr><td><code>alms/views/main.py</code></td><td>Dashboard, OPAC search, book detail, notification gateway, receipts, time travel</td></tr>
+  <tr><td><code>alms/views/catalog.py</code></td><td>Add/edit/delete titles, add copies, change copy status, barcode labels</td></tr>
+  <tr><td><code>alms/views/desk.py</code></td><td>Circulation desk: issue, return, renew, lost, holds, fines</td></tr>
+  <tr><td><code>alms/views/member.py</code></td><td>Member portal: loans, history, renew, holds, online payment, library card</td></tr>
+  <tr><td><code>alms/views/admin.py</code></td><td>Members, policies &amp; settings, audit log, backup &amp; restore, reset demo</td></tr>
+  <tr><td><code>alms/views/reports.py</code></td><td>Seven report tabs with charts, CSV export and print view</td></tr>
+  </tbody>
+</table>
+<h4>4.4.2 Menu Hierarchy</h4>
+<p>After sign-in the sidebar shows only the sections allowed for the user's role. Librarians see Overview to Insights; Administrators also see Administration; Students and Faculty see My Library.</p>
+<figure><img class="diagram" src="diagrams/menu.svg" style="width:92%"><figcaption>Figure 4.2 — Menu hierarchy</figcaption></figure>
+<h4>4.4.3 Forms and Report Modules</h4>
+<ul>
+  <li><b>Sign-in (<code>/login</code>):</b> authenticates against <code>users</code>; optional one-click demo logins.</li>
+  <li><b>Circulation Desk (<code>/desk</code>):</b> Issue and Return tabs; the member panel loads live as the ID is typed, showing loans, fines, holds and <i>Eligible</i>/<i>Blocked</i> with reasons.</li>
+  <li><b>Manage Catalog (<code>/catalog</code>):</b> title form with ISBN validation, copy list with status changes, printable spine labels.</li>
+  <li><b>Members (<code>/members</code>):</b> register, edit, activate/deactivate, reset password, print ID card.</li>
+  <li><b>Fines (<code>/desk/fines/&lt;id&gt;</code>, <code>/me/pay</code>):</b> cash collection, waiver, or simulated UPI/card payment, each producing a receipt.</li>
+  <li><b>Reports (<code>/reports</code>):</b> Overview, Active loans, Overdue, Circulation frequency, Lost &amp; damaged, Fines &amp; collections, Members with dues.</li>
+  <li><b>Policies &amp; Settings, Audit Log, Backup &amp; Restore:</b> administrator tools.</li>
+</ul>
+
+<h3>4.5 User Interface</h3>
+<p>The screenshots below are taken from the running system with the bundled demo data.</p>
+<figure><img src="screenshots/login.png" style="width:82%"><figcaption>Figure 4.3 — Sign-in page with one-click demo accounts</figcaption></figure>
+<figure><img src="screenshots/dashboard.png" style="width:100%"><figcaption>Figure 4.4 — Staff dashboard: KPIs, 30-day circulation chart and loans by category</figcaption></figure>
+<figure><img src="screenshots/desk-blocked.png" style="width:100%"><figcaption>Figure 4.5 — Circulation desk: member STU002 is blocked because of an overdue book accruing ₹30</figcaption></figure>
+<figure><img src="screenshots/opac.png" style="width:100%"><figcaption>Figure 4.6 — OPAC live search with available-copy counts</figcaption></figure>
+<figure><img src="screenshots/catalog.png" style="width:100%"><figcaption>Figure 4.7 — Catalogue management</figcaption></figure>
+<figure><img src="screenshots/member-home.png" style="width:100%"><figcaption>Figure 4.8 — Student portal: borrowing blocked by an unpaid ₹45 fine, with an online payment button</figcaption></figure>
+<figure><img src="screenshots/member-pay.png" style="width:100%"><figcaption>Figure 4.9 — Online fine payment (simulated UPI/card)</figcaption></figure>
+<figure><img src="screenshots/reports.png" style="width:100%"><figcaption>Figure 4.10 — Reports overview with print/PDF and CSV export</figcaption></figure>
+<figure><img src="screenshots/notifications.png" style="width:100%"><figcaption>Figure 4.11 — Notification gateway outbox (Email/SMS)</figcaption></figure>
+<figure><img src="screenshots/settings.png" style="width:100%"><figcaption>Figure 4.12 — Policies &amp; settings (administrator)</figcaption></figure>
+
+<!-- ============================ CHAPTER 5 ============================ -->
+<h2 class="chapter">Chapter 5: System Testing &amp; Implementation</h2>
+<h3>5.1 Introduction</h3>
+<p>Testing confirms that every rule, form and report behaves as specified before the system is used in the library. ALMS has an automated test suite written with <b>pytest</b> (28 tests) that runs in about 4 seconds, plus a recorded end-to-end walkthrough of the full demo in a real browser. Each test starts from a fresh temporary database loaded with the demo data, so tests are independent and repeatable.</p>
+
+<h3>5.2 Testing Methodologies</h3>
+<ol>
+  <li><b>Unit testing:</b> the functions in <code>services.py</code> are called directly to test individual rules, such as the 14-day due date, quota limits, fine per day and renewal conditions, including boundary cases.</li>
+  <li><b>Integration testing:</b> Flask's test client sends real HTTP requests through routing, authentication, CSRF checks, services and the database (e.g. issuing through the desk form, paying online, exporting CSV).</li>
+  <li><b>System (end-to-end) testing:</b> the whole demo script was executed in Chrome: blocked issue, successful issue with date slip, return to the hold queue, time travel and fines, online payment, reports and admin tools. Two defects found this way were fixed and re-tested.</li>
+  <li><b>Security testing:</b> tests confirm that passwords are stored as bcrypt hashes, that students receive HTTP 403 on staff and admin pages, and that a POST without a CSRF token is rejected.</li>
+  <li><b>Output testing:</b> receipts, slips, CSV exports and printed reports were checked against hand calculations (e.g. 6 days overdue × ₹5 = ₹30).</li>
+  <li><b>Acceptance testing:</b> the demo script in the README is used to walk users through each requirement FR-01 to FR-07.</li>
+</ol>
+
+<h3>5.3 Test Cases and Results</h3>
+<table>
+  <thead><tr><th style="width:5%">#</th><th style="width:40%">Test case (tests/…)</th><th>Expected result</th><th style="width:9%">Result</th></tr></thead>
+  <tbody>
+  <tr><td>1</td><td>Issue sets 14-day due date and decrements stock</td><td>Loan due today + 14; copy status loaned; available count −1</td><td>Pass</td></tr>
+  <tr><td>2</td><td>Issue blocked by overdue loan</td><td>CirculationError "overdue … accruing"</td><td>Pass</td></tr>
+  <tr><td>3</td><td>Issue blocked by unpaid fine</td><td>CirculationError "Unpaid fines"</td><td>Pass</td></tr>
+  <tr><td>4</td><td>Issue blocked by quota (3/3)</td><td>CirculationError "quota reached"</td><td>Pass</td></tr>
+  <tr><td>5</td><td>Faculty has higher quota</td><td>Faculty can borrow beyond the student limit</td><td>Pass</td></tr>
+  <tr><td>6</td><td>Cannot issue copy reserved for someone else</td><td>Refused with "reserved on the hold shelf"</td><td>Pass</td></tr>
+  <tr><td>7</td><td>On-time return restocks without fine</td><td>Copy available; no fine row</td><td>Pass</td></tr>
+  <tr><td>8</td><td>Late return assesses fine per day</td><td>6 days late → ₹30 unpaid fine</td><td>Pass</td></tr>
+  <tr><td>9</td><td>Fine rate is configurable</td><td>Changing fine_per_day changes the amount</td><td>Pass</td></tr>
+  <tr><td>10</td><td>Return routes copy to hold queue (FIFO) and notifies</td><td>First waiting hold → ready; copy on_hold; notification sent</td><td>Pass</td></tr>
+  <tr><td>11</td><td>Damaged return withdraws copy</td><td>Copy status damaged; not given to holds</td><td>Pass</td></tr>
+  <tr><td>12</td><td>Paying a fine unblocks the member</td><td>Fine paid with receipt; member eligible</td><td>Pass</td></tr>
+  <tr><td>13</td><td>Waive fine</td><td>Fine status waived; audited</td><td>Pass</td></tr>
+  <tr><td>14</td><td>Hold only when no copies available</td><td>Refused while a copy is on the shelf</td><td>Pass</td></tr>
+  <tr><td>15</td><td>Cancelling a ready hold passes the copy on</td><td>Next waiting member's hold becomes ready</td><td>Pass</td></tr>
+  <tr><td>16</td><td>Renewal rules</td><td>Renews once; refused when overdue, at limit or title reserved</td><td>Pass</td></tr>
+  <tr><td>17</td><td>Mark lost charges replacement</td><td>₹500 + overdue fine; copy lost</td><td>Pass</td></tr>
+  <tr><td>18</td><td>Simulated date makes loans overdue</td><td>Advancing the date creates accruing fines</td><td>Pass</td></tr>
+  <tr><td>19</td><td>bcrypt password storage</td><td>Hash starts with $2; plain text not stored</td><td>Pass</td></tr>
+  <tr><td>20</td><td>Login and role redirects</td><td>Staff → dashboard; members → portal</td><td>Pass</td></tr>
+  <tr><td>21</td><td>Role-based access control</td><td>Student gets 403 on desk/admin; librarian 403 on admin</td><td>Pass</td></tr>
+  <tr><td>22</td><td>CSRF required</td><td>POST without token → 400</td><td>Pass</td></tr>
+  <tr><td>23</td><td>Issue through the desk form</td><td>Redirect to date slip; loan created</td><td>Pass</td></tr>
+  <tr><td>24</td><td>OPAC search</td><td>Matching titles returned by title/author/ISBN</td><td>Pass</td></tr>
+  <tr><td>25</td><td>Member online payment</td><td>Receipt shown; fines marked paid</td><td>Pass</td></tr>
+  <tr><td>26</td><td>CSV export</td><td>text/csv response with header row</td><td>Pass</td></tr>
+  <tr><td>27</td><td>Backup and restore</td><td>Backup downloads; restore brings back earlier data</td><td>Pass</td></tr>
+  <tr><td>28</td><td>Return result shows title and barcode</td><td>Regression test for a defect found in E2E testing</td><td>Pass</td></tr>
+  </tbody>
+</table>
+<pre>$ .venv/bin/pytest -q
+............................                                    [100%]
+28 passed in 3.48s</pre>
+
+<h3>5.4 Walkthrough of Core Transaction Logic</h3>
+<h4>5.4.1 Issuing a book</h4>
+<p>The view only reads the form; the rule lives in <code>services.issue_book()</code>. If any check fails, it raises <code>CirculationError</code>, which the view shows as a red message. Otherwise all writes are committed together in one transaction.</p>
+<pre>def issue_book(member_code, barcode, staff_id):
+    member = find_member(member_code)            # by member code or email
+    copy = find_copy(barcode)
+    status = member_status(member["id"])         # fines? overdue? quota? active?
+    if not status["eligible"]:
+        raise CirculationError("Issue blocked: " + "; ".join(status["reasons"]) + ".")
+    if copy["status"] == "on_hold":              # only the member it is reserved for
+        ...
+    elif copy["status"] != "available":
+        raise CirculationError(...)
+
+    issue_date = today()
+    due = issue_date + timedelta(days=setting_int("loan_days"))      # 14 days
+    loan_id = db.execute(
+        "INSERT INTO loans(copy_id, user_id, issued_by, issue_date, due_date) VALUES (?, ?, ?, ?, ?)",
+        (copy["id"], member["id"], staff_id, issue_date.isoformat(), due.isoformat())).lastrowid
+    db.execute("UPDATE copies SET status = 'loaned' WHERE id = ?", (copy["id"],))
+    notify(member["id"], "Book issued", ..., ref=f"issue:{loan_id}")  # email + sms
+    audit("ISSUE", ..., staff_id)
+    db.commit()                                   # all-or-nothing
+    return loan_id</pre>
+<h4>5.4.2 Returning a book and computing the fine</h4>
+<pre>def return_book(barcode, staff_id, condition="good"):
+    loan = db.execute("SELECT ... FROM loans WHERE copy_id = ? AND status = 'active'", ...).fetchone()
+    t = today()
+    days = max(0, (t - parse_date(loan["due_date"])).days)
+    fine_amount = days * setting_float("fine_per_day")              # e.g. 6 x 5 = 30
+    db.execute("UPDATE loans SET status = 'returned', return_date = ? WHERE id = ?", ...)
+    if fine_amount > 0:
+        db.execute("INSERT INTO fines(user_id, loan_id, amount, reason, created_at) VALUES (?, ?, ?, ?, ?)", ...)
+    if condition == "damaged":
+        db.execute("UPDATE copies SET status = 'damaged' WHERE id = ?", ...)
+    else:
+        _assign_copy_to_next_hold(copy["id"], copy["book_id"], copy["title"])   # FIFO queue
+    db.commit()</pre>
+<h4>5.4.3 Routing a returned copy to the hold queue</h4>
+<pre>SELECT h.* FROM holds h
+ WHERE h.book_id = ? AND h.status = 'waiting'
+ ORDER BY h.placed_at, h.id LIMIT 1;           -- first come, first served
+-- if found:
+UPDATE holds  SET status = 'ready', copy_id = ?, ready_at = ?, expires_at = ? WHERE id = ?;
+UPDATE copies SET status = 'on_hold' WHERE id = ?;
+-- otherwise:
+UPDATE copies SET status = 'available' WHERE id = ?;</pre>
+<h4>5.4.4 Daily sweep and simulated date</h4>
+<p>Every date in the system comes from <code>db.today()</code>, which returns the real date plus a configurable offset. Once per (simulated) day, the first request runs <code>daily_sweep()</code>: it expires uncollected holds and passes the copy on, sends due-soon reminders (2 days before) and weekly overdue notices, and takes the automatic backup. Moving the date forward with the <b>+15d</b> button lets examiners watch loans become overdue and fines accrue live.</p>
+
+<h3>5.5 Implementation</h3>
+<p>The system was implemented incrementally in Git, one module per commit: dependencies and vendored assets → schema and settings → circulation rules → authentication → app factory and seed data → layout, dashboard and OPAC → catalogue → circulation desk → member portal → admin → reports → launcher → tests → documentation → Docker. Installation on a new machine is a single command, <code>./start.sh</code>, which creates a virtual environment, installs the three dependencies, creates the database with demo data and opens the browser.</p>
+
+<!-- ============================ CHAPTER 6 ============================ -->
+<h2 class="chapter">Chapter 6: System Environment</h2>
+<h3>6.1 System Configuration</h3>
+<p>ALMS is a single Python application with an embedded SQLite database file. Locally it is started with <code>./start.sh</code> and served at <code>http://localhost:5000</code> by the waitress WSGI server (8 threads). On a server it runs in a Docker container whose data (database, secret key, backups) lives in a named volume, <code>alms-data</code>, so it survives restarts and upgrades. The data directory can be changed with the <code>ALMS_DATA_DIR</code> environment variable.</p>
+
+<h3>6.2 Client-Server Architecture</h3>
+<p>ALMS follows a three-tier client-server architecture. The <b>client tier</b> is any web browser; it renders HTML produced by the server and uses a small amount of JavaScript for live search and the member panel. The <b>application tier</b> is the Flask app: every request passes through hooks that load the user, check the CSRF token and run the daily sweep, then reaches a view (controller) that calls the business rules. The <b>data tier</b> is the SQLite database plus its backup folder.</p>
+<figure><img class="diagram" src="diagrams/architecture.svg" style="width:70%"><figcaption>Figure 6.1 — Three-tier architecture of ALMS</figcaption></figure>
+
+<h3>6.3 Introduction to Relational Database Management Systems</h3>
+<p>An RDBMS stores data in tables (relations) of rows and columns, linked by primary and foreign keys, and is queried with SQL. Normalisation removes redundancy and prevents update anomalies; constraints (NOT NULL, UNIQUE, CHECK, FOREIGN KEY) keep the data valid; and transactions with ACID properties (Atomicity, Consistency, Isolation, Durability) ensure that a multi-step operation, such as issuing a book, is saved completely or not at all.</p>
+
+<h3>6.4 Rationale for Selecting SQLite as the Back-End</h3>
+<ul>
+  <li><b>Zero administration:</b> the whole database is one file; there is no database server to install, configure or secure, which suits a laptop demo and a single-library deployment.</li>
+  <li><b>Full relational features:</b> SQL, foreign keys, CHECK constraints, indexes and ACID transactions.</li>
+  <li><b>Built into Python:</b> the <code>sqlite3</code> module ships with Python, so no driver is needed.</li>
+  <li><b>Safe online backups:</b> SQLite's backup API copies a consistent snapshot while the app is running.</li>
+  <li><b>Upgrade path:</b> because all queries are plain parameterised SQL, moving to PostgreSQL or MySQL for a multi-branch library requires only modest changes.</li>
+</ul>
+
+<h3>6.5 Rationale for Selecting Flask and a Web Front-End</h3>
+<ul>
+  <li><b>Flask:</b> a small, readable framework; one Blueprint per module keeps the code organised without hidden behaviour.</li>
+  <li><b>Server-rendered Jinja2 templates:</b> no front-end build step; templates auto-escape output, which prevents XSS.</li>
+  <li><b>Bootstrap 5:</b> responsive, accessible components, so the same pages work on desktops, tablets and phones.</li>
+  <li><b>Chart.js and JsBarcode:</b> draw dashboard charts and Code-128 barcodes in the browser. All libraries are bundled, so the system runs fully offline.</li>
+  <li><b>Browser-based access:</b> any device on the network can be a desk terminal or OPAC kiosk without installing software, and reports print or save as PDF directly from the browser.</li>
+</ul>
+
+<h3>6.6 Security Measures</h3>
+<table>
+  <thead><tr><th style="width:34%">Threat</th><th>Defence in ALMS</th></tr></thead>
+  <tbody>
+  <tr><td>Leaked database exposes passwords</td><td>bcrypt hashes with per-password salt</td></tr>
+  <tr><td>Tampering with the session cookie</td><td>Cookie signed with a random secret key; HttpOnly and SameSite=Lax</td></tr>
+  <tr><td>Cross-site request forgery</td><td>Every POST must carry a <code>_csrf</code> token matching the session (constant-time comparison)</td></tr>
+  <tr><td>Accessing pages beyond one's role</td><td><code>@staff_required</code>, <code>@admin_required</code>, <code>@member_required</code> decorators return 403</td></tr>
+  <tr><td>SQL injection</td><td>All queries use <code>?</code> placeholders; user input is never concatenated into SQL</td></tr>
+  <tr><td>Cross-site scripting</td><td>Jinja2 auto-escaping of all output</td></tr>
+  <tr><td>Open redirect after login</td><td>Only relative paths beginning with a single <code>/</code> are followed</td></tr>
+  <tr><td>Data loss</td><td>Automatic daily backups (7 kept), manual backup, validated restore with safety snapshot</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================ CHAPTER 7 ============================ -->
+<h2 class="chapter">Chapter 7: Conclusion</h2>
+<h3>7.1 Conclusion</h3>
+<p>The Automated Library Management System replaces paper registers with a secure, browser-based system that covers the complete life cycle of library work: cataloguing, membership, circulation, reservations, fines, notifications, reporting, auditing and administration. All seven functional requirements and the non-functional requirements for performance, security, reliability, usability and portability have been implemented and verified by 28 automated tests and an end-to-end walkthrough. The system installs with one command and can also be hosted on a cloud VM using Docker.</p>
+<h3>7.2 Benefits of the System</h3>
+<ol>
+  <li>Issue and return take a single barcode scan each, with eligibility checked automatically.</li>
+  <li>Due dates and fines are always correct, and members see exactly why they are blocked.</li>
+  <li>A fair FIFO reservation queue with automatic notification and pickup deadlines.</li>
+  <li>Members serve themselves: search, reserve, renew, pay fines online and print their card.</li>
+  <li>Instant reports with charts, CSV and PDF export, plus a complete audit trail.</li>
+  <li>Policies can be changed by the administrator without programming.</li>
+  <li>Daily automatic backups and simple restore protect the library's records.</li>
+</ol>
+<h3>7.3 Limitations</h3>
+<ol>
+  <li>Email and SMS are simulated in an outbox; real delivery needs an SMTP server or SMS gateway account.</li>
+  <li>Online payment is simulated; a real payment gateway is not integrated.</li>
+  <li>SQLite suits a single library; a large multi-branch deployment with heavy concurrent writes would be better served by PostgreSQL or MySQL.</li>
+  <li>HTTPS must be provided by a reverse proxy (e.g. Nginx or Caddy) when the system is exposed on the internet.</li>
+  <li>The system manages physical books only; e-books and journals are not covered.</li>
+</ol>
+<h3>7.4 Further Scope for Development</h3>
+<ol>
+  <li><b>Real notifications:</b> connect <code>notify()</code> to SMTP and an SMS API, and add push notifications.</li>
+  <li><b>Payment gateway:</b> integrate a UPI/card gateway (e.g. Razorpay) for real online fine payment.</li>
+  <li><b>Mobile app / PWA:</b> an installable app for search, reservations and digital library cards.</li>
+  <li><b>RFID self-checkout:</b> replace barcodes with RFID tags for self-service kiosks and fast stock-taking.</li>
+  <li><b>Multi-branch support:</b> a branch column on copies, inter-branch transfers and PostgreSQL as the back-end.</li>
+  <li><b>Recommendations:</b> suggest books based on borrowing history and course syllabi.</li>
+  <li><b>Digital repository:</b> link catalogue entries to e-books, past papers and journals.</li>
+</ol>
+
+<!-- ============================ CHAPTER 8 ============================ -->
+<h2 class="chapter">Chapter 8: Appendix</h2>
+<h3>8.1 Requirement Traceability Matrix</h3>
+<table>
+  <thead><tr><th style="width:30%">Requirement</th><th>Implemented in</th></tr></thead>
+  <tbody>
+  <tr><td>FR-01 Authentication &amp; RBAC</td><td><code>alms/auth.py</code>: bcrypt, <code>roles_required</code>, CSRF tokens</td></tr>
+  <tr><td>FR-02 Catalogue &amp; barcodes</td><td><code>alms/views/catalog.py</code></td></tr>
+  <tr><td>FR-03 OPAC search</td><td><code>alms/views/main.py</code> (<code>opac</code>, <code>search_books</code>), indexed columns</td></tr>
+  <tr><td>FR-04 Issue / return / renew</td><td><code>services.issue_book</code>, <code>return_book</code>, <code>renew_loan</code>, <code>mark_lost</code></td></tr>
+  <tr><td>FR-05 Hold queue</td><td><code>place_hold</code>, <code>_assign_copy_to_next_hold</code>, hold expiry in <code>daily_sweep</code></td></tr>
+  <tr><td>FR-06 Fines &amp; blocking</td><td><code>member_status</code>, <code>pay_fines</code>, <code>waive_fine</code></td></tr>
+  <tr><td>FR-07 Reports &amp; audit</td><td><code>alms/views/reports.py</code>, <code>audit_log</code> table</td></tr>
+  <tr><td>Email/SMS gateway</td><td><code>services.notify()</code> and <code>notifications</code> table</td></tr>
+  <tr><td>NFR-02 Security</td><td>bcrypt, CSRF on every POST, HttpOnly signed cookies</td></tr>
+  <tr><td>NFR-03 Backups</td><td><code>alms/backup.py</code>: daily snapshot (7 kept), manual backup/restore</td></tr>
+  <tr><td>NFR-04 Usability</td><td>Bootstrap 5 templates, scanner-friendly desk, accessible forms</td></tr>
+  </tbody>
+</table>
+
+<h3>8.2 Demo Accounts and Running the Project</h3>
+<div class="two-col">
+<div>
+<pre># Local (WSL / Ubuntu / macOS)
+git clone https://github.com/WitherredAway/alms.git
+cd alms
+./start.sh            # http://localhost:5000
+
+# Server (Docker)
+docker compose up -d --build
+
+# Tests
+.venv/bin/pip install pytest
+.venv/bin/pytest -q</pre>
+</div>
+<div>
+<table>
+  <thead><tr><th>ID</th><th>Role / scenario</th></tr></thead>
+  <tbody>
+  <tr><td>ADM001</td><td>Administrator</td></tr>
+  <tr><td>LIB001</td><td>Librarian</td></tr>
+  <tr><td>STU001</td><td>Student, eligible</td></tr>
+  <tr><td>STU002</td><td>Blocked: overdue book</td></tr>
+  <tr><td>STU003</td><td>Blocked: unpaid ₹45 fine</td></tr>
+  <tr><td>STU004</td><td>Blocked: quota 3/3</td></tr>
+  <tr><td>STU005</td><td>Hold ready to collect</td></tr>
+  <tr><td>FAC001</td><td>Faculty, quota 5</td></tr>
+  </tbody>
+</table>
+<p style="font-size:9pt">Password for all demo accounts: <code>demo123</code></p>
+</div>
+</div>
+
+<h3>8.3 Bibliography</h3>
+<ol>
+  <li>Silberschatz, A., Korth, H. F., &amp; Sudarshan, S. <i>Database System Concepts</i> (7th ed.). McGraw-Hill Education.</li>
+  <li>Elmasri, R., &amp; Navathe, S. B. <i>Fundamentals of Database Systems</i> (7th ed.). Pearson Education.</li>
+  <li>Pressman, R. S., &amp; Maxim, B. R. <i>Software Engineering: A Practitioner's Approach</i> (9th ed.). McGraw-Hill.</li>
+  <li>Sommerville, I. <i>Software Engineering</i> (10th ed.). Pearson Education.</li>
+  <li>Grinberg, M. <i>Flask Web Development</i> (2nd ed.). O'Reilly Media.</li>
+  <li>Flask documentation — https://flask.palletsprojects.com/</li>
+  <li>SQLite documentation — https://www.sqlite.org/docs.html</li>
+  <li>Python <code>sqlite3</code> module documentation — https://docs.python.org/3/library/sqlite3.html</li>
+  <li>Bootstrap 5 documentation — https://getbootstrap.com/docs/5.3/</li>
+  <li>OWASP Cheat Sheet Series (CSRF, Password Storage, SQL Injection) — https://cheatsheetseries.owasp.org/</li>
+</ol>
+
+</body>
+</html>
