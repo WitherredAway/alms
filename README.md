@@ -92,6 +92,8 @@ The sign-in page has one-click buttons for each account.
 
 For a deep dive into the architecture, code walkthrough, and how to build a system like this, see **[docs/GUIDE.md](docs/GUIDE.md)**.
 
+The academic project report (analysis, DFDs, data dictionary, schema, testing, screenshots) is **[docs/report/ALMS-Project-Report.pdf](docs/report/ALMS-Project-Report.pdf)**. Its source is `docs/report/report.html`; rebuild it with `python docs/report/build.py`.
+
 Data lives in `instance/alms.db`. Set `ALMS_DATA_DIR` to store it somewhere else.
 
 ## Development
