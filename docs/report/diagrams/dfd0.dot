@@ -1,0 +1,24 @@
+digraph dfd0 {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.45, ranksep=0.9, bgcolor="white", pad=0.2, newrank=true];
+  node  [fontname="Helvetica", fontsize=10];
+  edge  [fontname="Helvetica", fontsize=8, color="#1f3a7a", fontcolor="#333333"];
+  { rank=same; node [shape=box, style=filled, fillcolor="#eef3fb", color="#1f3a7a"];
+    M [label="Student / Faculty"]; L [label="Librarian"]; A [label="Administrator"]; }
+  { rank=same; node [shape=circle, style=filled, fillcolor="#1f3a7a", fontcolor=white, width=1.2, fixedsize=true];
+    P1 [label="1.0\nAuthentication\n& RBAC"]; P2 [label="2.0\nCatalog &\nOPAC Search"]; P3 [label="3.0\nCirculation\n& Holds"];
+    P4 [label="4.0\nFines &\nPayments"]; P5 [label="5.0\nReports, Audit\n& Admin"]; }
+  { rank=same; node [shape=record, style=filled, fillcolor="#f6f8fb", color="#666666"];
+    D1 [label="D1 | users"]; D2 [label="D2 | books + copies"]; D3 [label="D3 | loans + holds"];
+    D4 [label="D4 | fines"]; D6 [label="D5 | audit_log + settings"]; }
+  G [label="Email / SMS Gateway\n(notifications outbox)", shape=box, style=filled, fillcolor="#eef3fb", color="#1f3a7a"];
+  M -> P1 [label="ID, password"]; L -> P1; A -> P1;
+  M -> P2 [label="search terms"]; A -> P2 [label="book / copy data"];
+  L -> P3 [label="member ID, barcode"]; M -> P3 [label="hold, renew"];
+  M -> P4 [label="online payment"]; L -> P4 [label="cash, waiver"];
+  A -> P5 [label="policies, backup"];
+  P1 -> D1 [label="verify bcrypt hash"]; P2 -> D2 [label="read / write"];
+  P3 -> D3 [label="loan / hold rows"]; P3 -> D2 [label="copy status"]; P3 -> P4 [label="overdue days"];
+  P4 -> D4 [label="fine, receipt no."]; P5 -> D6 [label="settings,\naudit rows"];
+  D3 -> P5 [style=dashed, label="report queries"]; D4 -> P5 [style=dashed];
+  P3 -> G [label="issue / return /\nhold notices"]; P4 -> G [label="fine / payment\nnotices"];
+}

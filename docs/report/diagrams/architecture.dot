@@ -1,0 +1,18 @@
+digraph arch {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.4, ranksep=0.45, bgcolor="white", pad=0.2];
+  node  [fontname="Helvetica", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#1f3a7a"];
+  edge  [fontname="Helvetica", fontsize=8, color="#1f3a7a"];
+  subgraph cluster_client { label="Client tier: any web browser"; fontsize=10; color="#8a99b8"; style=rounded;
+    br [label="Server-rendered HTML pages (Jinja2)\nBootstrap 5 · Chart.js · JsBarcode · app.js"]; }
+  subgraph cluster_app { label="Application tier: Python 3 + Flask on waitress (WSGI)"; fontsize=10; color="#8a99b8"; style=rounded;
+    hooks [label="before_request hooks\nload_user · check_csrf · daily_sweep"];
+    views [label="Blueprints (alms/views/)\nauth · main · catalog · desk · member · admin · reports"];
+    svc [label="services.py: business rules\nissue · return · renew · holds · fines · notify · audit"];
+    hooks -> views -> svc; }
+  subgraph cluster_data { label="Data tier"; fontsize=10; color="#8a99b8"; style=rounded;
+    db [label="SQLite database file\nalms.db (9 tables)", shape=cylinder, fillcolor="#f6f8fb"];
+    bk [label="backups/\nlast 7 daily snapshots", shape=folder, fillcolor="#f6f8fb"]; }
+  br -> hooks [label="  HTTP GET / POST (+ CSRF token)"];
+  views -> br [label="  rendered HTML", style=dashed, constraint=false];
+  svc -> db [label="  parameterised SQL (?)"]; db -> bk [label="online backup API", constraint=false];
+}

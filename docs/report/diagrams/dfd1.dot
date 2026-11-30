@@ -1,0 +1,21 @@
+digraph dfd1 {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.5, ranksep=0.65, bgcolor="white", pad=0.2];
+  node  [fontname="Helvetica", fontsize=10];
+  edge  [fontname="Helvetica", fontsize=8, color="#1f3a7a", fontcolor="#333333"];
+  L [label="Librarian (Circulation Desk)", shape=box, style=filled, fillcolor="#eef3fb", color="#1f3a7a"];
+  { node [shape=circle, style=filled, fillcolor="#1f3a7a", fontcolor=white, width=1.2, fixedsize=true];
+    P31 [label="3.1\nVerify member\n& quota"]; P32 [label="3.2\nIssue &\ncommit loan"]; P33 [label="3.3\nProcess return\n& inspection"];
+    P34 [label="3.4\nCompute\noverdue fine"]; P35 [label="3.5\nRoute copy to\nhold queue"]; }
+  { node [shape=record, style=filled, fillcolor="#f6f8fb", color="#666666"];
+    D1 [label="D1 | users"]; D2 [label="D2 | copies"]; D3 [label="D3 | loans"]; D3h [label="D3 | holds"]; D4 [label="D4 | fines"]; }
+  { rank=same; P31; P33; }
+  { rank=same; P32; P34; P35; }
+  { rank=same; D1; D2; D3; D3h; D4; }
+  L -> P31 [label="member ID"]; L -> P33 [label="barcode, condition"];
+  P31 -> L [label="Blocked + reasons", style=dashed];
+  P31 -> P32 [label="eligible + barcode"]; P32 -> L [label="date slip", style=dashed];
+  D1 -> P31 [style=dashed, constraint=false]; D4 -> P31 [label="unpaid fines", style=dashed, constraint=false];
+  P32 -> D3 [label="INSERT loan\ndue = today + 14"]; P32 -> D2 [label="status = loaned"];
+  P33 -> P34 [label="due date"]; P33 -> P35 [label="good copy"];
+  P34 -> D4 [label="days × ₹5/day"]; P35 -> D3h [label="first waiting → ready"]; P35 -> D2 [label="on_hold / available"];
+}
